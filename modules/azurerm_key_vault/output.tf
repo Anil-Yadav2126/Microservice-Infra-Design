@@ -1,7 +1,9 @@
 output "id" {
-  value = azurerm_key_vault.this.id
+  description = "Map of Key Vault IDs"
+  value       = { for k, v in azurerm_key_vault.kv : k => v.id }
 }
 
 output "vault_uri" {
-  value = azurerm_key_vault.this.vault_uri
+  description = "Map of Key Vault URIs"
+  value       = { for k, v in azurerm_key_vault.kv : k => v.vault_uri }
 }

@@ -12,46 +12,29 @@ provider "azurerm" {
 }
 
 module "rg" {
-	source   = "../../modules/azurerm_resource_group"
-	name     = "demo-micro-rg-dev"
-	location = "eastus"
+	source = "../../modules/azurerm_resource_group"
+	rgs    = var.rgs
 }
 
 module "network" {
-	source              = "../../modules/azurerm_networking"
-	name                = "demo-vnet"
-	location            = var.location
-	resource_group_name = module.rg.name
-	address_space       = ["10.1.0.0/16"]
-	subnets = [
-		{ name = "app", address_prefix = "10.1.1.0/24" },
-	]
+	source   = "../../modules/azurerm_networking"
+	networks = var.networks
 }
 
 module "storage" {
-	source              = "../../modules/azurerm_storage_account"
-	name                = "demomicrodevsa"
-	location            = var.location
-	resource_group_name = module.rg.name
+	source           = "../../modules/azurerm_storage_account"
+	storage_accounts = var.storage_accounts
 }
 
 module "keyvault" {
-	source              = "../../modules/azurerm_key_vault"
-	name                = "demo-micro-kv-dev"
-	location            = var.location
-	resource_group_name = module.rg.name
-	tenant_id           = data.azurerm_client_config.current.tenant_id
+	source     = "../../modules/azurerm_key_vault"
+	key_vaults = var.key_vaults
 }
 
 data "azurerm_client_config" "current" {}
 
 module "app" {
-	source              = "../../modules/azurem_compute"
-	name                = "demo-micro-app"
-	location            = var.location
-	resource_group_name = module.rg.name
-	container_image     = "mcr.microsoft.com/azuredocs/aci-helloworld:latest"
-	container_port      = 80
-	ip_address_type     = "Public"
+	source = "../../modules/azurem_compute"
+	vms    = var.vms
 }
 

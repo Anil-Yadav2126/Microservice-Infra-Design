@@ -1,15 +1,3 @@
-resource "azurerm_storage_account" "this" {
-	name                     = var.name
-	resource_group_name      = var.resource_group_name
-	location                 = var.location
-	account_tier             = "Standard"
-	account_replication_type = "LRS"
-	shared_access_key_enabled = false
-	min_tls_version          = "TLS1_2"
-	https_traffic_only_enabled = true
-
-	tags = var.tags
-}
 resource "azurerm_storage_account" "sa" {
 	for_each = var.storage_accounts
 
@@ -19,7 +7,7 @@ resource "azurerm_storage_account" "sa" {
 	account_tier             = each.value.tier
 	account_replication_type = each.value.replication_type
 	min_tls_version          = "TLS1_2"
-	enable_https_traffic_only = true
+	https_traffic_only_enabled = true
 
 	tags = lookup(each.value, "tags", {})
 }

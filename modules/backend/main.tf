@@ -6,8 +6,8 @@ resource "azurerm_storage_account" "backend" {
   account_replication_type = "LRS"
   kind                     = "StorageV2"
   min_tls_version          = "TLS1_2"
-  allow_blob_public_access = false
-  enable_https_traffic_only = true
+  shared_access_key_enabled = false
+  https_traffic_only_enabled = true
 }
 
 resource "azurerm_storage_container" "tfstate" {

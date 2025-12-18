@@ -6,13 +6,10 @@ resource "azurerm_mssql_server" "sql_server" {
   administrator_login          = var.admin_username
   administrator_login_password = var.admin_password
   minimum_tls_version          = "1.2"
-
-  tags = lookup(var, "tags", {})
+  tags = var.tags
 }
 
 output "server_id" {
   value = azurerm_mssql_server.sql_server.id
 }
-/* SQL Server module not yet implemented in this scaffold.
-	Implement `azurerm_mssql_server` resources here when needed.
-*/
+

@@ -1,8 +1,5 @@
 locals {
-	default_tags = {
-		environment = "prod"
-		managed_by  = "terraform"
-	}
+	default_tags = merge(var.default_tags, { managed_by = "terraform" })
 }
 
 resource "azurerm_public_ip" "pip" {
@@ -11,7 +8,7 @@ resource "azurerm_public_ip" "pip" {
 	name                = each.value.name
 	resource_group_name = each.value.resource_group_name
 	location            = each.value.location
-	allocation_method   = each.value.allocation_method
+	allocation_method   = lookup(each.value, "allocation_method", "Static")
 
 	sku      = lookup(each.value, "sku", "Standard")
 	sku_tier = lookup(each.value, "sku_tier", "Regional")
@@ -24,9 +21,7 @@ resource "azurerm_public_ip" "pip" {
 
 	ddos_protection_mode = lookup(each.value, "ddos_protection_mode", "VirtualNetworkInherited")
 	ddos_protection_plan_id = (
-		lookup(each.value, "ddos_protection_mode", "VirtualNetworkInherited") == "Enabled" ?
-		lookup(each.value, "ddos_protection_plan_id", null) :
-		null
+		lookup(each.value, "ddos_protection_mode", "VirtualNetworkInherited") == "Enabled" ? lookup(each.value, "ddos_protection_plan_id", null) : null
 	)
 
 	edge_zone               = lookup(each.value, "edge_zone", null)
@@ -38,7 +33,7 @@ resource "azurerm_public_ip" "pip" {
 	tags = merge(local.default_tags, lookup(each.value, "tags", {}))
 
 	lifecycle {
-		create_before_destroy = true
+		create_before_destroy = var.create_before_destroy
 	}
 }
 

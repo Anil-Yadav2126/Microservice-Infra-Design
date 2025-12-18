@@ -5,3 +5,7 @@ variable "tags" {
 	type = map(string)
 	default = {}
 }
+variable "sku_name" {
+  type = string
+  default = "S0"
+}
