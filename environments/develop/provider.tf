@@ -8,7 +8,7 @@ terraform {
 }
 
 provider "azurerm" {
-  features = {}
-  # Optionally set subscription_id via variable or environment
-  # subscription_id = var.subscription_id
+  features {}
+ 
+ subscription_id = "0085f569-b6d6-4692-9051-7750d88985c9"
 }
